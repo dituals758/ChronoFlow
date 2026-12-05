@@ -1,4 +1,4 @@
-/* ChronoFlow Service Worker — v2026.12.05
+/* ChronoFlow Service Worker — v2026.12.05.1
    Стратегии:
    - Навигация (HTML): Network-First с фолбэком на кэш (offline-first старт)
    - Статика (CSS/JS/иконки): Cache-First с фоновым обновлением
@@ -6,7 +6,7 @@
    - Защита: HTML никогда не попадает в статический кэш
 */
 
-var APP_VERSION = '2026.12.05';
+var APP_VERSION = '2026.12.05.1';
 var CACHE = 'cf-cache-v' + APP_VERSION;
 var STATIC = 'cf-static-v' + APP_VERSION;
 

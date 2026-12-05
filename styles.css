@@ -105,7 +105,7 @@ body.modal-open .scroll-page{overflow:hidden}
 .section-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;padding:0 0 8px;border-bottom:.33px solid var(--st)}
 .section-hdr h2{font:700 22px/28px var(--fn);letter-spacing:-.01em}
 .section-actions{display:flex;gap:8px;align-items:center}
-.accent-btn{background:var(--gr)!important;color:#fff!important;font:600 13px/1 var(--fn);width:auto!important;min-width:34px;height:34px;padding:0 10px;gap:4px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-sm);white-space:nowrap;position:relative;overflow:hidden;transform:translateZ(0);backface-visibility:hidden}
+.accent-btn{background:var(--gr)!important;color:#fff!important;font:600 13px/1 var(--fn);width:auto!important;min-width:44px;height:44px;padding:0 16px;gap:6px;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;white-space:nowrap;position:relative;overflow:hidden;transform:translateZ(0);backface-visibility:hidden;box-shadow:0 4px 12px rgba(10,132,255,.3)}
 .accent-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translate3d(-100%,0,0);animation:shimmer 5s ease-in-out infinite;pointer-events:none;will-change:transform}
 .pull-indicator{display:flex;align-items:center;justify-content:center;height:0;overflow:hidden;transition:height .25s;color:var(--t3)}
 .pull-indicator.active{height:44px}
@@ -413,16 +413,18 @@ body.no-anim *{will-change:auto!important}
 @media (display-mode:standalone){.scroll-page{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
 .hidden{display:none!important}
 
-/* --- ПРАВИЛА ДЛЯ МОБИЛЬНЫХ (v2026.12.05) --- */
 @media (max-width: 767px) {
   #clockSection { padding: 0; }
-  .clock-wrap { padding: 0; }
+  .clock-wrap { padding: 16px 0; } /* Добавили отступы, чтобы Луна не липла к краю */
+  
   .clock-stage { 
-    width: 100%; 
-    height: auto;
+    width: calc(100vw - 32px); /* Явная ширина минус отступы */
+    height: calc(100vw - 32px); /* Жесткая высота, равная ширине (квадрат) */
     aspect-ratio: 1; 
     max-width: 100%; 
     margin: 0 auto;
+    position: relative;
+    display: block; /* Чтобы не схлопывался */
   }
   
   .clock-bg, 
@@ -443,8 +445,25 @@ body.no-anim *{will-change:auto!important}
     margin-bottom: calc(-1 * (100vw - 32px));
   }
 }
+  
+  .clock-bg, 
+  .clock-corner { 
+    display: none !important; 
+  }
 
-/* --- iOS 18 / iPhone 16 Pro: Liquid Glass и безопасные зоны (v2026.12.05) --- */
+  #clockSection {
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease, margin 0.4s ease;
+    will-change: transform, opacity;
+    transform-origin: top center;
+  }
+  
+  #clockSection.is-hidden {
+    transform: translateY(-40%) scale(0.9);
+    opacity: 0;
+    pointer-events: none;
+    margin-bottom: calc(-1 * (100vw - 32px));
+  }
+
 @supports (backdrop-filter: blur(1px)) {
   header {
     background: rgba(28, 28, 30, .72);

@@ -15,7 +15,7 @@
   "categories": ["productivity", "utilities"],
   "handle_links": "preferred",
   "launch_handler": { "client_mode": "auto" },
-  "version": "2026.12.05",
+  "version": "2026.12.05.1",
   "icons": [
     { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "./icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },

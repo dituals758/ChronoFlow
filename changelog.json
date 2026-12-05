@@ -1,8 +1,8 @@
 {
-    "2026.12.05": {
+    "2026.12.05.1": {
     "title": "iOS 18 / iPhone 16 Pro: safe-area, тач-таргеты, стабильность",
     "items": [
-      "Версия 2026.12.05",
+      "Версия 2026.12.05.1",
       "Safe-area inset для .scroll-page (Dynamic Island iPhone 16 Pro)",
       "Тач-таргеты действий карточки увеличены до 44×44 (Apple HIG)",
       "Исправлен margin-bottom у #clockSection.is-hidden — расчёт по ширине часов вместо -80vw",
