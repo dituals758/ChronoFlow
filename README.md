@@ -2,11 +2,11 @@
 
 [![PWA](https://img.shields.io/badge/PWA-Offline%20Ready-blue)](https://dituals758.github.io/ChronoFlow/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-2026.10.26-green)](https://dituals758.github.io/ChronoFlow/changelog.json)
+[![Version](https://img.shields.io/badge/version-2026.12.05-green)](https://dituals758.github.io/ChronoFlow/changelog.json)
 
 > Не курю 45 дней. До отпуска 128 дней. На новой работе уже 2 года. ChronoFlow считает каждый день, час, минуту и секунду — и помогает не сбиться с пути.
 
-**Версия 2026.10.26**
+**Версия 2026.12.05**
 
 ## ⏱ Секундная точность — фирменная особенность
 
