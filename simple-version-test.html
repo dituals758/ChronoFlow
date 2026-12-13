@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Test Version.js Load</title></head>
+<body style="font-family:sans-serif;padding:20px;">
+<h1>ChronoFlow 2026.12.14 - Version Test</h1>
+
+<div id="results"></div>
+
+<script>
+(function(){
+  'use strict';
+  
+  // Load version.js
+  document.getElementById('results').innerHTML += '<p style="color:orange">Loading version.js...</p>';
+  
+  fetch('./version.js')
+    .then(function(r){ return r.text(); })
+    .then(function(v){
+      // Extract version
+      var match = v.match(/APP_VERSION\s*=\s*['"](2026\.12\.[0-9]+)'/);
+      if(match){
+        document.getElementById('results').innerHTML += 
+          '<p style="color:green;font-weight:bold;">✓ Version loaded: ' + match[1] + '</p>';
+        
+        // Load app.js
+        document.getElementById('results').innerHTML += '<p style="color:cyan">Loading app.js...</p>';
+        return fetch('./app.js');
+      } else {
+        throw new Error('Could not parse version from script: ' + v.substring(0, 100));
+      }
+    })
+    .then(function(){
+      document.getElementById('results').innerHTML += 
+        '<p style="color:green">✓ app.js loaded successfully!</p>';
+      
+      // Load clock.js
+      document.getElementById('results').innerHTML += '<p style="color:cyan">Loading clock.js...</p>';
+      return fetch('./clock.js');
+    })
+    .then(function(){
+      document.getElementById('results').innerHTML += 
+        '<p style="color:green;font-weight:bold;">✓ All scripts loaded successfully!</p>';
+    })
+    .catch(function(err){
+      document.getElementById('results').innerHTML += 
+        '<p style="color:red">✗ Error: ' + err.message + '</p>';
+      document.getElementById('results').innerHTML += 
+        '<pre style="background:#f0f0f0;padding:10px;margin:10px 0;border-radius:5px;">' + err.stack + '</pre>';
+    });
+})();
+</script>
+
+<button onclick="location.reload()">🔄 Перезагрузить</button>
+</body>
+</html>
