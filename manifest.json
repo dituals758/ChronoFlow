@@ -1,8 +1,8 @@
 {
   "id": "https://dituals758.github.io/ChronoFlow/",
-  "name": "ChronoFlow — Каждый день считается",
+  "name": "ChronoFlow — Считайте дни до событий",
   "short_name": "ChronoFlow",
-  "description": "Считайте дни, часы, минуты и секунды до событий или после них. Секундная точность — фирменная особенность. Полностью офлайн.",
+  "description": "ChronoFlow — офлайн-таймер с секундной точностью. Считайте дни, часы и минуты до событий или после них. Без регистрации, работает офлайн.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -23,7 +23,7 @@
   "launch_handler": {
     "client_mode": "auto"
   },
-  "version": "2026.12.14",
+  "version": "2026.12.24",
   "icons": [
     {
       "src": "./icon.svg",

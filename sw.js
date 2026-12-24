@@ -1,4 +1,5 @@
-var APP_VERSION = '2026.12.14';
+importScripts('./version.js');
+
 var CACHE = 'cf-cache-v' + APP_VERSION;
 var STATIC = 'cf-static-v' + APP_VERSION;
 
@@ -30,8 +31,6 @@ self.addEventListener('install', function (e) {
           return cache.add(url).catch(function () { return null; });
         })
       );
-    }).then(function () {
-      return self.skipWaiting();
     })
   );
 });
@@ -67,13 +66,16 @@ self.addEventListener('fetch', function (e) {
 
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(function (res) {
-        if (res && res.ok && res.headers.get('content-type') &&
-          res.headers.get('content-type').indexOf('text/html') !== -1) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
-        }
-        return res;
+      caches.match(req).then(function (cached) {
+        var network = fetch(req).then(function (res) {
+          if (res && res.ok && res.headers.get('content-type') &&
+            res.headers.get('content-type').indexOf('text/html') !== -1) {
+            var copy = res.clone();
+            caches.open(CACHE).then(function (c) { c.put(req, copy); });
+          }
+          return res;
+        }).catch(function () { return cached; });
+        return cached || network;
       }).catch(function () {
         return caches.match('./index.html').then(function (r) {
           return r || caches.match('./');
@@ -83,7 +85,7 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  if (url.pathname.endsWith('/changelog.json') || url.pathname.endsWith('/version.js')) {
+  if (url.pathname.endsWith('./changelog.json') || url.pathname.endsWith('./version.js')) {
     e.respondWith(
       fetch(req).then(function (res) {
         if (res && res.ok) {
@@ -116,8 +118,11 @@ self.addEventListener('fetch', function (e) {
     caches.match(req).then(function (cached) {
       var network = fetch(req).then(function (res) {
         if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(STATIC).then(function (c) { c.put(req, copy); });
+          var ct = res.headers.get('content-type') || '';
+          if (ct.indexOf('text/html') === -1) {
+            var copy = res.clone();
+            caches.open(STATIC).then(function (c) { c.put(req, copy); });
+          }
         }
         return res;
       }).catch(function () { return cached; });

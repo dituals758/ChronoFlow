@@ -46,7 +46,8 @@
     font-size: 9px;
     line-height: 1;
     letter-spacing: .08em;
-    color: rgba(10, 132, 255, .5);
+    color: var(--bl);
+    opacity: .5;
     text-transform: uppercase;
     pointer-events: none;
     user-select: none;
@@ -62,7 +63,8 @@
 .clock-corner-value {
     font-size: 10px;
     color: var(--bl, #0a84ff);
-    font-weight: 500
+    font-weight: 500;
+    opacity: 1
 }
 
 .clock-corner-tl {
@@ -117,17 +119,18 @@
     right: 22px;
     bottom: 8px;
     height: 1px;
-    background: rgba(10, 132, 255, .1);
+    background: var(--bl);
+    opacity: .1;
     overflow: hidden;
     border-radius: 1px
 }
 
 .clock-day-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #0a84ff, #bf5af2);
+    background: linear-gradient(90deg, var(--bl), var(--pu));
     width: 0%;
     transition: width 1s linear;
-    box-shadow: 0 0 8px #0a84ff
+    box-shadow: 0 0 8px var(--bl)
 }
 
 .lt .clock-bg {
@@ -136,20 +139,11 @@
 }
 
 .lt .clock-corner {
-    color: rgba(0, 122, 255, .4)
+    color: var(--bl)
 }
 
 .lt .clock-corner-value {
-    color: #007aff
-}
-
-.lt .clock-day-progress {
-    background: rgba(0, 122, 255, .1)
-}
-
-.lt .clock-day-progress-fill {
-    background: linear-gradient(90deg, #007aff, #af52de);
-    box-shadow: 0 0 6px rgba(0, 122, 255, .6)
+    color: var(--bl)
 }
 
 .moon-wrap {

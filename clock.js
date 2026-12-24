@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var CFG = { grid: { enabled: true, cell: 20, majorEvery: 5, colorMinor: 'rgba(10,132,255,0.06)', colorMajor: 'rgba(10,132,255,0.12)', colorCross: 'rgba(10,132,255,0.15)' }, corners: { enabled: true, version: true, timezone: true, status: true, dayOfYear: true }, dayProgress: { enabled: true }, moon: { enabled: true }, vignette: true, crosshair: true };
+  var CFG = { grid: { enabled: true, cell: 20, majorEvery: 5, colorMinor: 'var(--bl)', colorMajor: 'var(--bl)', colorCross: 'var(--bl)' }, corners: { enabled: true, version: true, timezone: true, status: true, dayOfYear: true }, dayProgress: { enabled: true }, moon: { enabled: true }, vignette: true, crosshair: true };
   var DAY_MS = 86400000, SVG_NS = 'http://www.w3.org/2000/svg';
   var MOON_CYCLE_MS = 29.530588853 * DAY_MS, MOON_REF = Date.UTC(2000, 0, 6, 18, 14);
   var MOON_PHASES = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];
@@ -9,7 +9,7 @@
   function pad(n) { return n < 10 ? '0' + n : '' + n }
   function readAppVersion() { if (typeof window.APP_VERSION === 'string' && window.APP_VERSION) return window.APP_VERSION; var m = document.querySelector('meta[name="app-version"]'); if (m && m.content) return m.content; return '' }
   var _cachedTz = null;
-  function getTimezoneShort() { if (_cachedTz !== null) return _cachedTz; try { var n = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; _cachedTz = n.split('/').pop().replace(/_/g, ' ').slice(0, 4).toUpperCase() || 'UTC' } catch (e) { _cachedTz = 'UTC' } return _cachedTz }
+  function getTimezoneShort() { if (_cachedTz !== null) return _cachedTz; try { var n = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; _cachedTz = n.split('/').pop().replace(/_/g, ' ').slice(0, 4).trim().toUpperCase() || 'UTC' } catch (e) { _cachedTz = 'UTC' } return _cachedTz }
   function createSvg(tag, attrs) { var n = document.createElementNS(SVG_NS, tag); if (attrs) { for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) n.setAttribute(k, attrs[k]) } } return n }
   var el = { stage: null, bg: null, bgSvg: null, corners: {}, dayFill: null, moonBadge: null, moonLabel: null };
   function buildGrid(w, h, cell, me) { var minor = [], major = []; var ms = cell * me; var x, y; for (x = 0; x <= w; x += cell) { var im = (x % ms === 0); (im ? major : minor).push('M' + x + ' 0V' + h) } for (y = 0; y <= h; y += cell) { var imy = (y % ms === 0); (imy ? major : minor).push('M0 ' + y + 'H' + w) } return { minor: minor.join(' '), major: major.join(' ') } }
@@ -22,8 +22,8 @@
     var os = bg.querySelector('.clock-bg-svg');
     if (os) os.remove();
     var rect = el.stage.getBoundingClientRect();
-    var w = Math.max(320, Math.round(rect.width || 320));
-    var h = Math.max(320, Math.round(rect.height || 320));
+    var w = Math.max(320, Math.round(rect.width || 320)) + 40;
+    var h = Math.max(320, Math.round(rect.height || 320)) + 40;
     var svg = createSvg('svg', { 'class': 'clock-bg-svg', 'viewBox': '0 0 ' + w + ' ' + h, 'preserveAspectRatio': 'xMidYMid slice' });
     var defs = createSvg('defs');
     if (CFG.vignette) {
@@ -36,14 +36,14 @@
     svg.appendChild(defs);
     if (CFG.grid.enabled) {
       var grid = buildGrid(w, h, CFG.grid.cell, CFG.grid.majorEvery);
-      svg.appendChild(createSvg('path', { d: grid.minor, fill: 'none', stroke: CFG.grid.colorMinor, 'stroke-width': '0.5', 'shape-rendering': 'crispEdges' }));
-      svg.appendChild(createSvg('path', { d: grid.major, fill: 'none', stroke: CFG.grid.colorMajor, 'stroke-width': '0.8', 'shape-rendering': 'crispEdges' }))
+      svg.appendChild(createSvg('path', { d: grid.minor, fill: 'none', stroke: CFG.grid.colorMinor, 'stroke-width': '0.5', 'shape-rendering': 'crispEdges', opacity: '0.06' }));
+      svg.appendChild(createSvg('path', { d: grid.major, fill: 'none', stroke: CFG.grid.colorMajor, 'stroke-width': '0.8', 'shape-rendering': 'crispEdges', opacity: '0.12' }))
     }
     if (CFG.crosshair) {
       var cx = w / 2, cy = h / 2;
       var ch = createSvg('g', { 'class': 'cf-crosshair' });
-      ch.appendChild(createSvg('line', { x1: cx, y1: 0, x2: cx, y2: h, stroke: CFG.grid.colorCross, 'stroke-width': '0.5', 'stroke-dasharray': '2 4' }));
-      ch.appendChild(createSvg('line', { x1: 0, y1: cy, x2: w, y2: cy, stroke: CFG.grid.colorCross, 'stroke-width': '0.5', 'stroke-dasharray': '2 4' }));
+      ch.appendChild(createSvg('line', { x1: cx, y1: 0, x2: cx, y2: h, stroke: CFG.grid.colorCross, 'stroke-width': '0.5', 'stroke-dasharray': '2 4', opacity: '0.15' }));
+      ch.appendChild(createSvg('line', { x1: 0, y1: cy, x2: w, y2: cy, stroke: CFG.grid.colorCross, 'stroke-width': '0.5', 'stroke-dasharray': '2 4', opacity: '0.15' }));
       svg.appendChild(ch)
     }
     if (CFG.vignette) svg.appendChild(createSvg('rect', { x: 0, y: 0, width: w, height: h, fill: 'url(#cfVignette)', 'pointer-events': 'none' }));
@@ -149,8 +149,6 @@
     updateMoon();
     var wrap = $('moonWrap');
     if (!wrap) return;
-    wrap.style.cursor = 'pointer';
-    wrap.style.pointerEvents = 'auto';
     var handler = function (e) { if (e) { e.preventDefault(); e.stopPropagation() } openMoonModal() };
     wrap.addEventListener('click', handler);
     wrap.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMoonModal() } })

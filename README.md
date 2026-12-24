@@ -2,11 +2,11 @@
 
 [![PWA](https://img.shields.io/badge/PWA-Offline%20Ready-blue)](https://dituals758.github.io/ChronoFlow/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-2026.12.14-green)](https://dituals758.github.io/ChronoFlow/changelog.json)
+[![Version](https://img.shields.io/badge/version-2026.12.24-green)](https://dituals758.github.io/ChronoFlow/changelog.json)
 
 > Не курю 45 дней. До отпуска 128 дней. На новой работе уже 2 года. ChronoFlow считает каждый день, час, минуту и секунду — и помогает не сбиться с пути.
 
-**Версия 2026.12.14**
+**Версия 2026.12.24**
 
 ## ⏱ Секундная точность — фирменная особенность
 
@@ -36,7 +36,7 @@ ChronoFlow обновляет счётчики **каждую секунду**. 
 
 | Платформа | Версия |
 |-----------|--------|
-| iOS | 16+ (iPhone 14 Pro и новее) |
+| iOS | 16+ (проверено на iPhone 14 Pro и новее) |
 | Android | 10+ (Chrome) |
 | Windows | 10+ (Chrome, Edge, Firefox) |
 
@@ -46,7 +46,16 @@ ChronoFlow обновляет счётчики **каждую секунду**. 
 - `clock.js` — автономный модуль часов и фона
 - `clock.css` — стили модуля часов
 - `styles.css` — основные стили приложения
-- `sw.js` — Service Worker (офлайн-первый, cache-first навигация)
+- `static.css` — стили статических страниц (about, privacy, terms, offline)
+- `sw.js` — Service Worker (офлайн-первый: cache-first для навигации и статики, network-first для проверки обновлений)
+- `version.js` — единый источник версии (используется в `sw.js` через `importScripts`)
+
+## 🔄 Офлайн-приоритет
+
+- Навигация (`navigate`) — **cache-first**: сначала кеш, сеть в фоне обновляет кеш.
+- Статика (JS/CSS/иконки) — **cache-first** с фоновым обновлением.
+- `changelog.json` и `version.js` — **network-first** (проверка обновлений).
+- `skipWaiting` — только по кнопке «Обновить» в баннере.
 
 ## 🧠 AI-соавтор
 

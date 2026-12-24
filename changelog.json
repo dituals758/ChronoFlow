@@ -1,4 +1,30 @@
 {
+  "2026.12.24": {
+    "title": "Офлайн-приоритет, унификация, критические исправления",
+    "items": [
+      "Версия 2026.12.24",
+      "SW: navigate cache-first (офлайн-приоритет)",
+      "SW: проверка content-type для статики (защита от HTML под ключом JS)",
+      "SW: importScripts('./version.js') — один источник версии",
+      "SW: skipWaiting только по кнопке «Обновить»",
+      "Добавлены #notif и #importFile — тосты и импорт работают",
+      "Убран дубль ?action=add",
+      "seen = Object.create(null) в импорте",
+      "svgTicks адаптируется к светлой теме",
+      "clock-bg grid на var(--bl)",
+      "getTimezoneShort trim",
+      "static.css: переменные унифицированы с styles.css",
+      "static.css: .btn как .btn-p (градиент, 10px, 0 20px)",
+      "styles.css: .confirm-backdrop blur(20px)",
+      "styles.css: .tc-handle и .date-picker-btn → 44×44",
+      "styles.css: убран дубль .hidden и @media (max-width:767px)",
+      "clock.js: viewBox + 40px (компенсация inset)",
+      "index.html: black-translucent → default",
+      "about.html: «iOS 16+ (проверено на iPhone 14 Pro и новее)»",
+      "README: sw.js — cache-first, не network-first",
+      "sitemap.xml: lastmod 2026-12-25"
+    ]
+  },
   "2026.12.14": {
     "title": "Стабильность, iOS 18 и акцент на секундной точности",
     "items": [
