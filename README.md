@@ -1,23 +1,14 @@
 # ChronoFlow
-
 [![PWA](https://img.shields.io/badge/PWA-Offline%20Ready-blue)](https://dituals758.github.io/ChronoFlow/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-2026.12.24-green)](https://dituals758.github.io/ChronoFlow/changelog.json)
-
+[![Version](https://img.shields.io/badge/version-2026.12.25-green)](https://dituals758.github.io/ChronoFlow/changelog.json)
 > Не курю 45 дней. До отпуска 128 дней. На новой работе уже 2 года. ChronoFlow считает каждый день, час, минуту и секунду — и помогает не сбиться с пути.
-
-**Версия 2026.12.24**
-
+**Версия 2026.12.25**
 ## ⏱ Секундная точность — фирменная особенность
-
 ChronoFlow обновляет счётчики **каждую секунду**. Вы видите не только «45 дней», но и точное количество часов, минут и секунд. Это осознанная особенность, а не баг — она помогает чувствовать прогресс каждый момент времени.
-
 ## 🚀 Быстрый старт
-
 Откройте [ChronoFlow](https://dituals758.github.io/ChronoFlow/) и создайте свой первый счётчик.
-
 ## ✨ Возможности
-
 - **Секундная точность** — счётчики обновляются каждую секунду (фишка приложения)
 - Автоопределение типа: «прошло» или «осталось»
 - G-SHOCK-часы: секундное кольцо, 12 сегментов дня, Луна
@@ -31,17 +22,13 @@ ChronoFlow обновляет счётчики **каждую секунду**. 
 - Экспорт JSON / PNG / ICS
 - Полностью офлайн PWA
 - Клик по Луне — фазы и даты новолуния/полнолуния
-
 ## 📱 Совместимость
-
 | Платформа | Версия |
 |-----------|--------|
 | iOS | 16+ (проверено на iPhone 14 Pro и новее) |
 | Android | 10+ (Chrome) |
 | Windows | 10+ (Chrome, Edge, Firefox) |
-
 ## 🧩 Архитектура
-
 - `app.js` — ядро приложения
 - `clock.js` — автономный модуль часов и фона
 - `clock.css` — стили модуля часов
@@ -49,18 +36,12 @@ ChronoFlow обновляет счётчики **каждую секунду**. 
 - `static.css` — стили статических страниц (about, privacy, terms, offline)
 - `sw.js` — Service Worker (офлайн-первый: cache-first для навигации и статики, network-first для проверки обновлений)
 - `version.js` — единый источник версии (используется в `sw.js` через `importScripts`)
-
 ## 🔄 Офлайн-приоритет
-
 - Навигация (`navigate`) — **cache-first**: сначала кеш, сеть в фоне обновляет кеш.
 - Статика (JS/CSS/иконки) — **cache-first** с фоновым обновлением.
 - `changelog.json` и `version.js` — **network-first** (проверка обновлений).
 - `skipWaiting` — только по кнопке «Обновить» в баннере.
-
 ## 🧠 AI-соавтор
-
 DeepSeek
-
 ## 📄 Лицензия
-
 MIT
